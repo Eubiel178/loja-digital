@@ -19,3 +19,5 @@ export const getProducts = () => get<Product[]>('/products');
 export const getProduct = (id: string) => get<Product>(`/products/${encodeURIComponent(id)}`);
 export const getOrders = () => get<Order[]>('/orders', true);
 export const getCurrentUser = () => get<User>('/auth/me', true);
+export const getOrderPayment = (id: string) =>
+  get<{ status: string; checkoutUrl: string | null }>(`/orders/${encodeURIComponent(id)}/payment`, true);
