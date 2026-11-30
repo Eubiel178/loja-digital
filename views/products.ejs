@@ -1,0 +1,10 @@
+<%- include('partials/header') %>
+<h1>Produtos</h1>
+<% products.forEach(p => { %>
+  <div>
+    <h3><%= p.name %> — <%= p.price %></h3>
+    <p><%= p.description %></p>
+    <form method="post" action="/checkout/<%= p.id %>"><button>Comprar</button></form>
+  </div>
+<% }) %>
+<%- include('partials/footer') %>
