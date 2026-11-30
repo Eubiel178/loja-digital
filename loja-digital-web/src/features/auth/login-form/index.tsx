@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { Alert, Button, FormField, Input, Stack, useToast } from '@/components';
+import { Alert, Button, FormField, Input, LayoutGroup, useToast } from '@/components';
 import { apiClient, errorMessages, safeNext } from '@/lib';
 
 export function LoginForm({ next }: { next?: string }) {
@@ -30,7 +30,7 @@ export function LoginForm({ next }: { next?: string }) {
 
   return (
     <form onSubmit={onSubmit} noValidate>
-      <Stack>
+      <LayoutGroup>
         {errors.length > 0 && (
           <Alert tone="danger" title="Não foi possível entrar">
             {errors.join(' ')}
@@ -45,7 +45,7 @@ export function LoginForm({ next }: { next?: string }) {
         <Button type="submit" loading={loading} fullWidth>
           Entrar
         </Button>
-      </Stack>
+      </LayoutGroup>
     </form>
   );
 }

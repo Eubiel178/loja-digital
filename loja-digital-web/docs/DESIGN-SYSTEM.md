@@ -34,7 +34,7 @@ Classe utilitaria de campo: `.field-control` (Input/Textarea/Select).
 | `Heading` | `level` 1-4; `as?` |
 | `Text` | `variant` body\|muted\|small; `as?` |
 | `Container` | `size` md\|lg\|xl |
-| `Stack` | `gap` 1,2,3,4,6,8; `direction` column\|row |
+| `LayoutGroup` | `gap` 1,2,3,4,6,8; `direction` column\|row |
 | `Separator`, `Skeleton`, `Spinner` (`size` sm\|md\|lg), `EmptyState` (`title`, `description?`, `action?`, `className?`) | entrada com `animate-enter` |
 | `NavLink` | link de texto (sobre `next/link`) com sublinhado animado no hover/focus (`::after`); server-renderavel, sem hooks; usar para navegacao (ex.: header), nao para CTAs (continue usando `Button asChild`) |
 | `Dialog` (`Dialog.Root`, `Dialog.Trigger`, `Dialog.Content`, `Dialog.Header`, `Dialog.Title`, `Dialog.Description`, `Dialog.Footer`, `Dialog.Close`) | sobre `@radix-ui/react-dialog`; `Dialog.Content` aceita `side` center (padrao, modal centralizado) \| right (drawer lateral, usado no menu mobile); overlay e content animam via `data-state` do Radix, sem lib externa |

@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { Stack } from "@/components/stack";
+import { LayoutGroup } from "@/components/layout-group";
 
-describe("Stack", () => {
+describe("LayoutGroup", () => {
   it("padrao coluna gap 4 e variantes", () => {
     render(
       <div>
-        <Stack>a</Stack>
-        <Stack gap={2} direction="row">b</Stack>
+        <LayoutGroup>a</LayoutGroup>
+        <LayoutGroup gap={2} direction="row">b</LayoutGroup>
       </div>,
     );
     expect(screen.getByText("a")).toHaveClass("flex-col", "gap-4");

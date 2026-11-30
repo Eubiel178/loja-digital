@@ -11,13 +11,13 @@ import {
   FormField,
   Heading,
   Input,
+  LayoutGroup,
   NavLink,
   PriceTag,
   Select,
   Separator,
   Skeleton,
   Spinner,
-  Stack,
   Text,
   Textarea,
   ThemeToggle,
@@ -67,7 +67,7 @@ function Swatch({ name, style }: { name: string; style: string }) {
 function ToastDemo() {
   const { toast } = useToast();
   return (
-    <Stack direction="row" gap={3}>
+    <LayoutGroup direction="row" gap={3}>
       <Button
         variant="secondary"
         onClick={() => toast({ title: "Pedido criado", description: "Voce sera redirecionado.", tone: "success" })}
@@ -80,7 +80,7 @@ function ToastDemo() {
       >
         Toast de erro (fecha manualmente)
       </Button>
-    </Stack>
+    </LayoutGroup>
   );
 }
 
@@ -115,13 +115,13 @@ export default function DesignSystemPage() {
         </Section>
 
         <Section title="Tipografia">
-          <Stack gap={2}>
+          <LayoutGroup gap={2}>
             {typeScale.map((s) => (
               <p key={s} style={{ fontSize: "var(--text-" + s + ")" }}>
                 text-{s} - Jogos digitais com entrega imediata
               </p>
             ))}
-          </Stack>
+          </LayoutGroup>
           <Heading level={1}>Heading 1</Heading>
           <Heading level={2}>Heading 2</Heading>
           <Heading level={3}>Heading 3</Heading>
@@ -132,25 +132,25 @@ export default function DesignSystemPage() {
         </Section>
 
         <Section title="Espacamento, raio e sombra">
-          <Stack direction="row" gap={3} className="items-end">
+          <LayoutGroup direction="row" gap={3} className="items-end">
             {[1, 2, 3, 4, 6, 8].map((n) => (
               <div key={n} className="flex flex-col items-center gap-1 text-xs text-text-muted">
                 <div className="h-4 bg-primary" style={{ width: n * 4 * 4 }} />
                 {n * 4}px
               </div>
             ))}
-          </Stack>
-          <Stack direction="row" gap={4}>
+          </LayoutGroup>
+          <LayoutGroup direction="row" gap={4}>
             {Object.entries(radii).map(([name, cls]) => (
               <div key={name} className={"size-20 border border-border bg-surface-muted p-2 text-xs " + cls}>
                 {name}
               </div>
             ))}
-          </Stack>
+          </LayoutGroup>
         </Section>
 
         <Section title="Button">
-          <Stack direction="row" gap={3} className="flex-wrap items-center">
+          <LayoutGroup direction="row" gap={3} className="flex-wrap items-center">
             {(["primary", "secondary", "ghost", "danger", "link"] as const).map((v) => (
               <Button key={v} variant={v}>
                 {v}
@@ -163,21 +163,21 @@ export default function DesignSystemPage() {
             <Button asChild>
               <a href="#top">Como link</a>
             </Button>
-          </Stack>
+          </LayoutGroup>
           <Button fullWidth>fullWidth</Button>
         </Section>
 
         <Section title="Navegacao">
-          <Stack direction="row" gap={4} className="items-center">
+          <LayoutGroup direction="row" gap={4} className="items-center">
             <NavLink href="#top">Produtos</NavLink>
             <NavLink href="#top">Meus pedidos</NavLink>
-          </Stack>
+          </LayoutGroup>
         </Section>
 
         <Section title="Formularios">
           <Card.Root>
             <Card.Content>
-              <Stack gap={4}>
+              <LayoutGroup gap={4}>
                 <FormField id="ds-email" label="E-mail" hint="Usado para login">
                   <Input type="email" placeholder="voce@exemplo.com" />
                 </FormField>
@@ -193,7 +193,7 @@ export default function DesignSystemPage() {
                 <FormField id="ds-msg" label="Mensagem">
                   <Textarea />
                 </FormField>
-              </Stack>
+              </LayoutGroup>
             </Card.Content>
           </Card.Root>
         </Section>
@@ -202,10 +202,10 @@ export default function DesignSystemPage() {
           <Card.Root interactive className="max-w-sm">
             <ProductCover productId={2} className="rounded-b-none" />
             <Card.Header>
-              <Stack direction="row" gap={2}>
+              <LayoutGroup direction="row" gap={2}>
                 <Badge tone="brand">Novo</Badge>
                 <Badge tone="success">Pago</Badge>
-              </Stack>
+              </LayoutGroup>
               <Card.Title>Jogo de exemplo</Card.Title>
               <Card.Description>Descricao curta do produto.</Card.Description>
             </Card.Header>
@@ -216,13 +216,13 @@ export default function DesignSystemPage() {
               <Button fullWidth>Comprar</Button>
             </Card.Footer>
           </Card.Root>
-          <Stack direction="row" gap={2} className="flex-wrap">
+          <LayoutGroup direction="row" gap={2} className="flex-wrap">
             {(["neutral", "brand", "success", "warning", "danger", "info"] as const).map((t) => (
               <Badge key={t} tone={t}>
                 {t}
               </Badge>
             ))}
-          </Stack>
+          </LayoutGroup>
         </Section>
 
         <Section title="Alert">
@@ -241,15 +241,15 @@ export default function DesignSystemPage() {
         </Section>
 
         <Section title="Feedback e estados">
-          <Stack direction="row" gap={4} className="items-center">
+          <LayoutGroup direction="row" gap={4} className="items-center">
             <Spinner size="sm" />
             <Spinner />
             <Spinner size="lg" />
-          </Stack>
-          <Stack gap={2}>
+          </LayoutGroup>
+          <LayoutGroup gap={2}>
             <Skeleton className="h-6 w-1/2" />
             <Skeleton className="h-24 w-full" />
-          </Stack>
+          </LayoutGroup>
           <Separator />
           <EmptyState
             title="Nenhum pedido"
@@ -259,7 +259,7 @@ export default function DesignSystemPage() {
         </Section>
 
         <Section title="Dialog e Toast">
-          <Stack direction="row" gap={3}>
+          <LayoutGroup direction="row" gap={3}>
             <Dialog.Root>
               <Dialog.Trigger asChild>
                 <Button variant="secondary">Abrir dialog</Button>
@@ -288,7 +288,7 @@ export default function DesignSystemPage() {
                 </Dialog.Header>
               </Dialog.Content>
             </Dialog.Root>
-          </Stack>
+          </LayoutGroup>
           <ToastDemo />
         </Section>
       </Container>
