@@ -80,7 +80,7 @@ sequenceDiagram
 
 - **Leitura pública** (`getProducts`, `getProduct`): `fetch` com `next: { revalidate: 60 }` (cache de 60 s).
 - **Leitura autenticada** (`getOrders`, `getCurrentUser`): `cache: 'no-store'` com o cookie da requisição via `cookies()`; nunca cacheada, para não vazar dados entre usuários.
-- `lib/api/server.ts` devolve `null` em qualquer falha (API fora, 401, 404): a UI decide entre estado vazio, `notFound()` ou redirect, sem exceções não tratadas.
+- `lib/api/server.ts` devolve `null` em qualquer falha (API fora, 401, 404): a UI decide entre estado vazio, `notFound()` ou redirect, sem exceções não tratadas. Exceção: `getOrderPaymentResult` (usada só no retorno do Checkout, `/orders?paid=`) devolve `{ ok, data? }` em vez de `null`, pra distinguir "falhou ao checar" de "pagamento ainda pendente" e mostrar o banner certo.
 - **Mutações**: `lib/api/client.ts` no browser, sempre em `/api/*`; erros normalizados por `lib/api/errors.ts` (mensagens pt-BR da API). Depois da mutação, `router.refresh()` rebusca os dados do servidor.
 
 ## 5. Estilização
