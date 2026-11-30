@@ -6,10 +6,7 @@ on:
     paths:
       - 'loja-digital-web/**'
       - '.github/workflows/web-ci.yml'
-  pull_request:
-    paths:
-      - 'loja-digital-web/**'
-      - '.github/workflows/web-ci.yml'
+  pull_request: {}
 
 defaults:
   run:
@@ -17,6 +14,7 @@ defaults:
 
 jobs:
   check:
+    name: Web check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
