@@ -31,7 +31,7 @@ Um único repositório com dois pacotes independentes (deploys separados na Verc
 
 ## Instruções para execução local
 
-Requisitos: Node 22, Docker (ou um PostgreSQL 16 acessível), conta Stripe em modo teste.
+Requisitos: Node 24 (a API usa `require(esm)`, que exige Node 24+; o front roda em Node 22+), Docker (ou um PostgreSQL 16 acessível), conta Stripe em modo teste.
 
 ```bash
 # 1. Banco de dados
@@ -110,7 +110,10 @@ com o gateway primeiro, o que evitou correr o mesmo risco de novo com o prazo cu
 
 - `POST /orders/:id/checkout` cria (ou reaproveita, se ainda aberta) uma Stripe Checkout
   Session hospedada pela própria Stripe — o usuário é redirecionado para pagar lá, sem
-  formulário de cartão no nosso front.
+  formulário de cartão no nosso front. A "transação" no nosso front é iniciada pelos botões
+  Comprar/Pagar (que criam o pedido e a sessão de checkout); o formulário de pagamento em si
+  é intencionalmente o da Stripe, não um formulário próprio — evita lidar com dados de cartão
+  no nosso código.
 - `POST /webhooks/stripe` recebe o evento `checkout.session.completed`, com a assinatura
   verificada via SDK oficial (`stripe.webhooks.constructEvent`), e marca o pedido como
   pago. Idempotente e protegido contra condição de corrida (duplo clique/retry não gera

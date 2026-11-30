@@ -21,11 +21,11 @@ export function SiteHeader({ loggedIn }: { loggedIn: boolean }) {
 
   return (
     <header className="border-b border-border">
-      <Container className="flex items-center justify-between gap-4 py-3">
+      <Container className="flex flex-col items-center gap-3 py-3 sm:flex-row sm:justify-between sm:gap-4">
         <Link href="/" className="text-lg font-bold text-text">
           Loja <span className="text-primary">Digital</span>
         </Link>
-        <nav aria-label="Principal" className="flex items-center gap-2">
+        <nav aria-label="Principal" className="flex flex-wrap items-center justify-center gap-2">
           <Button asChild variant="ghost" size="sm">
             <Link href="/">Produtos</Link>
           </Button>
