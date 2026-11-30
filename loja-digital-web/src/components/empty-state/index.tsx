@@ -1,13 +1,19 @@
 import type { ReactNode } from "react";
+import { cn } from "@/lib/cn";
 
-export type EmptyStateProps = { title: string; description?: string; action?: ReactNode };
+export type EmptyStateProps = { title: string; description?: string; action?: ReactNode; className?: string };
 
-export function EmptyState({ title, description, action }: EmptyStateProps) {
+export function EmptyState({ title, description, action, className }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center gap-3 rounded-lg border border-dashed border-border p-10 text-center">
-      <h2 className="text-lg font-semibold text-text">{title}</h2>
+    <div
+      className={cn(
+        "animate-enter flex flex-col items-center gap-2 rounded-lg border border-dashed border-border p-12 text-center",
+        className,
+      )}
+    >
+      <h2 className="text-xl font-semibold text-text">{title}</h2>
       {description && <p className="max-w-md text-text-muted">{description}</p>}
-      {action}
+      {action && <div className="mt-4">{action}</div>}
     </div>
   );
 }

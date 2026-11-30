@@ -6,7 +6,11 @@ import { PayButton } from './index';
 const api = vi.fn();
 vi.mock('@/lib', () => ({ apiClient: (...a: unknown[]) => api(...a), errorMessages: () => ['erro'] }));
 vi.mock('@/components', () => ({
-  Button: ({ children, loading: _l, ...p }: any) => <button {...p}>{children}</button>,
+  Button: ({ children, loading, ...p }: any) => (
+    <button disabled={loading} aria-busy={loading || undefined} {...p}>
+      {children}
+    </button>
+  ),
   useToast: () => ({ toast: vi.fn() }),
 }));
 
@@ -39,4 +43,17 @@ it('shows an error toast and stops loading when the checkout cannot start', asyn
   await userEvent.click(screen.getByText('Pagar'));
 
   await waitFor(() => expect(window.location.href).toBe(''));
+});
+
+it('resets loading when the page is restored from bfcache', async () => {
+  api.mockResolvedValue({ checkoutUrl: 'https://checkout.stripe.test/cs_1' });
+  render(<PayButton orderId={5} />);
+
+  const button = screen.getByText('Pagar');
+  await userEvent.click(button);
+  await waitFor(() => expect(button).toBeDisabled());
+
+  window.dispatchEvent(Object.assign(new Event('pageshow'), { persisted: true }));
+
+  await waitFor(() => expect(button).not.toBeDisabled());
 });

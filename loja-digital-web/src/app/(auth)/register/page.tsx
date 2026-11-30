@@ -1,17 +1,17 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Card, CardContent, CardHeader, CardTitle, Text } from '@/components';
+import { Card, Heading, Text } from '@/components';
 import { RegisterForm } from '@/features/auth';
 
 export const metadata: Metadata = { title: 'Cadastrar' };
 
 export default function RegisterPage() {
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Criar conta</CardTitle>
-      </CardHeader>
-      <CardContent>
+    <Card.Root>
+      <Card.Header>
+        <Heading level={2}>Criar conta</Heading>
+      </Card.Header>
+      <Card.Content>
         <RegisterForm />
         <Text variant="small" className="mt-4">
           Já tem conta?{' '}
@@ -19,7 +19,7 @@ export default function RegisterPage() {
             Entrar
           </Link>
         </Text>
-      </CardContent>
-    </Card>
+      </Card.Content>
+    </Card.Root>
   );
 }

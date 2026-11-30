@@ -1,22 +1,24 @@
 import Link from 'next/link';
-import { Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, PriceTag } from '@/components';
+import { Button, Card, PriceTag } from '@/components';
+import { ProductCover } from '@/features/catalog/product-cover';
 import type { Product } from '@/types';
 
 export function ProductCard({ product }: { product: Product }) {
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{product.name}</CardTitle>
-        <CardDescription>{product.description}</CardDescription>
-      </CardHeader>
-      <CardContent>
+    <Card.Root interactive>
+      <ProductCover productId={product.id} className="rounded-b-none" />
+      <Card.Header>
+        <Card.Title>{product.name}</Card.Title>
+        <Card.Description>{product.description}</Card.Description>
+      </Card.Header>
+      <Card.Content>
         <PriceTag cents={product.priceCents} />
-      </CardContent>
-      <CardFooter>
+      </Card.Content>
+      <Card.Footer>
         <Button asChild variant="secondary" size="sm">
           <Link href={`/products/${product.id}`}>Ver detalhes</Link>
         </Button>
-      </CardFooter>
-    </Card>
+      </Card.Footer>
+    </Card.Root>
   );
 }

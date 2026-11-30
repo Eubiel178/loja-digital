@@ -1,31 +1,22 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/dialog";
+import { Dialog } from "@/components/dialog";
 
 function Demo() {
   return (
-    <Dialog>
-      <DialogTrigger>Abrir</DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Confirmar</DialogTitle>
-          <DialogDescription>Tem certeza?</DialogDescription>
-        </DialogHeader>
-        <DialogFooter>
-          <DialogClose>Cancelar</DialogClose>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <Dialog.Root>
+      <Dialog.Trigger>Abrir</Dialog.Trigger>
+      <Dialog.Content>
+        <Dialog.Header>
+          <Dialog.Title>Confirmar</Dialog.Title>
+          <Dialog.Description>Tem certeza?</Dialog.Description>
+        </Dialog.Header>
+        <Dialog.Footer>
+          <Dialog.Close>Cancelar</Dialog.Close>
+        </Dialog.Footer>
+      </Dialog.Content>
+    </Dialog.Root>
   );
 }
 

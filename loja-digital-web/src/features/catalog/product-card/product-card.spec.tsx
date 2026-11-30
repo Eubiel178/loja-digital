@@ -6,7 +6,7 @@ vi.mock('@/components', () => {
   const Pass = ({ children }: any) => <div>{children}</div>;
   return {
     Button: ({ children }: any) => <>{children}</>,
-    Card: Pass, CardContent: Pass, CardDescription: Pass, CardFooter: Pass, CardHeader: Pass, CardTitle: Pass,
+    Card: { Root: Pass, Header: Pass, Title: Pass, Description: Pass, Content: Pass, Footer: Pass },
     PriceTag: ({ cents }: any) => <span>{cents}</span>,
   };
 });

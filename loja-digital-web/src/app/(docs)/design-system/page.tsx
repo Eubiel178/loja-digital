@@ -5,24 +5,13 @@ import {
   Badge,
   Button,
   Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
   Container,
   Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
   EmptyState,
   FormField,
   Heading,
   Input,
+  NavLink,
   PriceTag,
   Select,
   Separator,
@@ -35,6 +24,7 @@ import {
   ToastProvider,
   useToast,
 } from "@/components";
+import { ProductCover } from "@/features/catalog";
 import type { ReactNode } from "react";
 
 const brandSteps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
@@ -77,12 +67,20 @@ function Swatch({ name, style }: { name: string; style: string }) {
 function ToastDemo() {
   const { toast } = useToast();
   return (
-    <Button
-      variant="secondary"
-      onClick={() => toast({ title: "Pedido criado", description: "Voce sera redirecionado.", tone: "success" })}
-    >
-      Disparar toast
-    </Button>
+    <Stack direction="row" gap={3}>
+      <Button
+        variant="secondary"
+        onClick={() => toast({ title: "Pedido criado", description: "Voce sera redirecionado.", tone: "success" })}
+      >
+        Toast de sucesso (some em 5s)
+      </Button>
+      <Button
+        variant="secondary"
+        onClick={() => toast({ title: "Falha no pagamento", description: "Tente novamente.", tone: "danger" })}
+      >
+        Toast de erro (fecha manualmente)
+      </Button>
+    </Stack>
   );
 }
 
@@ -169,9 +167,16 @@ export default function DesignSystemPage() {
           <Button fullWidth>fullWidth</Button>
         </Section>
 
+        <Section title="Navegacao">
+          <Stack direction="row" gap={4} className="items-center">
+            <NavLink href="#top">Produtos</NavLink>
+            <NavLink href="#top">Meus pedidos</NavLink>
+          </Stack>
+        </Section>
+
         <Section title="Formularios">
-          <Card>
-            <CardContent>
+          <Card.Root>
+            <Card.Content>
               <Stack gap={4}>
                 <FormField id="ds-email" label="E-mail" hint="Usado para login">
                   <Input type="email" placeholder="voce@exemplo.com" />
@@ -189,27 +194,28 @@ export default function DesignSystemPage() {
                   <Textarea />
                 </FormField>
               </Stack>
-            </CardContent>
-          </Card>
+            </Card.Content>
+          </Card.Root>
         </Section>
 
         <Section title="Card, Badge e PriceTag">
-          <Card className="max-w-sm">
-            <CardHeader>
+          <Card.Root interactive className="max-w-sm">
+            <ProductCover productId={2} className="rounded-b-none" />
+            <Card.Header>
               <Stack direction="row" gap={2}>
                 <Badge tone="brand">Novo</Badge>
                 <Badge tone="success">Pago</Badge>
               </Stack>
-              <CardTitle>Jogo de exemplo</CardTitle>
-              <CardDescription>Descricao curta do produto.</CardDescription>
-            </CardHeader>
-            <CardContent>
+              <Card.Title>Jogo de exemplo</Card.Title>
+              <Card.Description>Descricao curta do produto.</Card.Description>
+            </Card.Header>
+            <Card.Content>
               <PriceTag cents={12990} className="text-2xl font-bold" />
-            </CardContent>
-            <CardFooter>
+            </Card.Content>
+            <Card.Footer>
               <Button fullWidth>Comprar</Button>
-            </CardFooter>
-          </Card>
+            </Card.Footer>
+          </Card.Root>
           <Stack direction="row" gap={2} className="flex-wrap">
             {(["neutral", "brand", "success", "warning", "danger", "info"] as const).map((t) => (
               <Badge key={t} tone={t}>
@@ -254,25 +260,36 @@ export default function DesignSystemPage() {
 
         <Section title="Dialog e Toast">
           <Stack direction="row" gap={3}>
-            <Dialog>
-              <DialogTrigger asChild>
+            <Dialog.Root>
+              <Dialog.Trigger asChild>
                 <Button variant="secondary">Abrir dialog</Button>
-              </DialogTrigger>
-              <DialogContent>
-                <DialogHeader>
-                  <DialogTitle>Confirmar compra</DialogTitle>
-                  <DialogDescription>Esta acao criara um pedido pendente.</DialogDescription>
-                </DialogHeader>
-                <DialogFooter>
-                  <DialogClose asChild>
+              </Dialog.Trigger>
+              <Dialog.Content>
+                <Dialog.Header>
+                  <Dialog.Title>Confirmar compra</Dialog.Title>
+                  <Dialog.Description>Esta acao criara um pedido pendente.</Dialog.Description>
+                </Dialog.Header>
+                <Dialog.Footer>
+                  <Dialog.Close asChild>
                     <Button variant="ghost">Cancelar</Button>
-                  </DialogClose>
+                  </Dialog.Close>
                   <Button>Confirmar</Button>
-                </DialogFooter>
-              </DialogContent>
-            </Dialog>
-            <ToastDemo />
+                </Dialog.Footer>
+              </Dialog.Content>
+            </Dialog.Root>
+            <Dialog.Root>
+              <Dialog.Trigger asChild>
+                <Button variant="secondary">Abrir drawer</Button>
+              </Dialog.Trigger>
+              <Dialog.Content side="right">
+                <Dialog.Header>
+                  <Dialog.Title>Menu</Dialog.Title>
+                  <Dialog.Description>Variante lateral do Dialog, usada no menu mobile.</Dialog.Description>
+                </Dialog.Header>
+              </Dialog.Content>
+            </Dialog.Root>
           </Stack>
+          <ToastDemo />
         </Section>
       </Container>
     </ToastProvider>

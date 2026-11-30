@@ -8,6 +8,7 @@ export * from "./empty-state";
 export * from "./form-field";
 export * from "./heading";
 export * from "./input";
+export * from "./nav-link";
 export * from "./price-tag";
 export * from "./select";
 export * from "./separator";

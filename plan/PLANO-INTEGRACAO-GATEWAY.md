@@ -25,7 +25,7 @@ aplicação hospedada, e há contradições entre documentos (migrations, monore
    cobrança. Escolha qualquer gateway que te deixe confortável."** — autorização
    explícita para usar qualquer gateway de pagamento, não só os dois do §3.
    **Atualização**: a frase exata e a data já foram incluídas no README raiz (commit
-   `468c158`), confirmadas pelo usuário como o texto literal do e-mail.
+   `6c89f58`), confirmadas pelo usuário como o texto literal do e-mail.
 5. Com essa liberdade, comparamos (via fetch direto nas docs oficiais, sem favorecer
    nenhum) **Stripe**, **Mercado Pago** e **Asaas**.
 

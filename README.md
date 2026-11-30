@@ -31,7 +31,7 @@ Um único repositório com dois pacotes independentes (deploys separados na Verc
 
 ## Instruções para execução local
 
-Requisitos: Node 24 (a API usa `require(esm)`, que exige Node 24+; o front roda em Node 22+), Docker (ou um PostgreSQL 16 acessível), conta Stripe em modo teste.
+Requisitos: Node 22+ para rodar (as imagens de produção usam `node:22-alpine`); Node 24 para os testes da API (Jest usa `require(esm)`, CI pinado em 24 — ver `.github/workflows/api-ci.yml`), Docker (ou um PostgreSQL 16 acessível), conta Stripe em modo teste.
 
 ```bash
 # 1. Banco de dados
@@ -49,6 +49,8 @@ cp .env.example .env.local
 npm ci
 npm run dev                     # http://localhost:3000
 ```
+
+Também é possível rodar esses comandos a partir da raiz do repositório, sem dar `cd` em cada pacote. Por exemplo, `npm run install:all` instala as dependências dos dois projetos, `npm run api:dev` sobe a API e `npm run web:dev` sobe o front-end.
 
 Para o webhook da Stripe funcionar localmente, use o [Stripe CLI](https://stripe.com/docs/stripe-cli):
 
