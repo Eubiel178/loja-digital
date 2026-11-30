@@ -46,7 +46,9 @@ jobs:
     env:
       DATABASE_URL: postgres://loja:loja@localhost:5432/loja_test
       JWT_SECRET: ci-jwt-secret
-      WEBHOOK_SECRET: ci-webhook-secret
+      STRIPE_SECRET_KEY: sk_test_ci_fake
+      STRIPE_WEBHOOK_SECRET: whsec_ci_fake
+      WEB_URL: http://localhost:3000
       CORS_ORIGIN: http://localhost:3000
       NODE_ENV: test
     steps:
