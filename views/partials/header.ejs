@@ -1,7 +1,0 @@
-<!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Loja Digital</title>
-<style>body{font-family:system-ui;max-width:720px;margin:2rem auto;padding:0 1rem}nav a{margin-right:1rem}.err{color:#b00}</style></head>
-<body><nav><a href="/">Produtos</a>
-<% if (userId) { %><a href="/orders">Meus pedidos</a><form method="post" action="/logout" style="display:inline"><button>Sair</button></form>
-<% } else { %><a href="/login">Entrar</a><a href="/register">Cadastrar</a><% } %></nav><hr>
