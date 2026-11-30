@@ -7,8 +7,8 @@ import { AppModule } from '../src/app.module';
 import { configureApp } from '../src/app.setup';
 
 // Requires a real PostgreSQL reachable through DATABASE_URL.
-process.env.NODE_ENV = 'test';
-process.env.WEBHOOK_SECRET = 'e2e-webhook-secret';
+// NODE_ENV and WEBHOOK_SECRET are set in test/jest-e2e.setup.ts, which runs
+// before this file is imported (see the comment there for why that matters).
 
 describe('Loja Digital API (e2e)', () => {
   let app: INestApplication;
