@@ -108,7 +108,7 @@ Os tokens têm um conjunto para claro e outro para escuro, trocados por `prefers
 - **Vitest + jsdom + Testing Library** (`npm test`); alias `@/` configurado em `vitest.config.ts`.
 - Cada componente tem `<nome>.spec.tsx` ao lado (convenção do AGENTS.md); utilitários puros (`safe-next`, `errors`) têm specs em `lib/`.
 - Server Components assíncronos são testados pelas funções de dados (mock de `fetch`) e não renderizados diretamente; interação de Client Components com `user-event`.
-- Sem e2e de navegador neste repositório; o contrato com a API é coberto pelos e2e do repo `loja-digital-api`.
+- Sem e2e de navegador neste pacote; o contrato com a API é coberto pelos e2e de `loja-digital-api`, no mesmo monorepo.
 
 ## 7. Build e deploy
 

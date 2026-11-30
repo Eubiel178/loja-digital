@@ -1,6 +1,6 @@
 # loja-digital-web
 
-Front-end da Loja Digital: vitrine de produtos digitais, cadastro/login, pedidos e pagamento simulado. Consome a API NestJS do repositório `loja-digital-api` (contrato em `docs/api-contract.md`).
+Front-end da Loja Digital: vitrine de produtos digitais, cadastro/login, pedidos e pagamento real via Stripe. Consome a API NestJS do pacote `loja-digital-api`, no mesmo monorepo (contrato em `docs/api-contract.md`).
 
 ## Stack
 
@@ -56,7 +56,7 @@ docs/           contrato da API, arquitetura web, design system
 | `/` | público | Catálogo de produtos |
 | `/products/[id]` | público | Detalhe e compra |
 | `/login`, `/register` | só deslogado | Autenticação (logado é redirecionado para `/`) |
-| `/orders` | autenticado | Meus pedidos e pagamento simulado (sem cookie, redireciona para `/login?next=...`) |
+| `/orders` | autenticado | Meus pedidos e pagamento via Stripe (sem cookie, redireciona para `/login?next=...`) |
 | `/design-system` | público | Vitrine dos componentes e tokens |
 
 A lista reflete `src/app`; consulte a pasta como fonte de verdade.

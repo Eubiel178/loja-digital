@@ -10,7 +10,7 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
 export const metadata: Metadata = {
   title: { default: 'Loja Digital', template: '%s | Loja Digital' },
-  description: 'Loja de produtos digitais com pagamento simulado.',
+  description: 'Loja de produtos digitais com pagamento via Stripe.',
   openGraph: { title: 'Loja Digital', description: 'Loja de produtos digitais.', type: 'website', locale: 'pt_BR' },
 };
 
