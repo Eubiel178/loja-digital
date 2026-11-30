@@ -1,8 +1,19 @@
-name: CI
+name: Web CI
+
 on:
   push:
-    branches: [main]
+    branches: [main, develop]
+    paths:
+      - 'loja-digital-web/**'
+      - '.github/workflows/web-ci.yml'
   pull_request:
+    paths:
+      - 'loja-digital-web/**'
+      - '.github/workflows/web-ci.yml'
+
+defaults:
+  run:
+    working-directory: loja-digital-web
 
 jobs:
   check:
@@ -13,6 +24,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: loja-digital-web/package-lock.json
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
