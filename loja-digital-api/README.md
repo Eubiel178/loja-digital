@@ -1,12 +1,12 @@
 # loja-digital-api
 
-API REST da Loja Digital (catálogo de produtos digitais, cadastro/login, pedidos e confirmação de pagamento via webhook). Backend do projeto; o front-end vive em `loja-digital-web` (repositório separado).
+API REST da Loja Digital (catálogo de produtos digitais, cadastro/login, pedidos e pagamento real via Stripe, com confirmação por webhook assinado). Backend do projeto; o front-end vive em `loja-digital-web`, no mesmo monorepo.
 
 Contrato completo dos endpoints: [`docs/api-contract.md`](docs/api-contract.md). Modelo de dados: [`docs/MER.md`](docs/MER.md). Arquitetura: [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md).
 
 ## Stack
 
-NestJS 12, TypeScript, TypeORM + PostgreSQL 16, JWT (cookie httpOnly), bcryptjs, class-validator, helmet, throttler, Swagger, Jest + supertest.
+NestJS 12, TypeScript, TypeORM + PostgreSQL 16, JWT (cookie httpOnly), bcryptjs, class-validator, helmet, throttler, Swagger, Jest + supertest, SDK oficial `stripe`.
 
 ## Rodando localmente
 
@@ -27,17 +27,19 @@ Swagger: http://localhost:3001/api/docs — health: http://localhost:3001/api/he
 docker compose up --build
 ```
 
-Sobe `db` (postgres:16-alpine, volume `pgdata`, healthcheck) e `api` (porta 3001, só inicia com o banco saudável). Segredos podem ser sobrescritos por variáveis de ambiente (`JWT_SECRET`, `WEBHOOK_SECRET`). As migrations rodam automaticamente na inicialização da API (`migrationsRun`, exceto em `NODE_ENV=test`). `npm run migration:run` serve só para aplicar manualmente em desenvolvimento.
+Sobe `db` (postgres:16-alpine, volume `pgdata`, healthcheck) e `api` (porta 3001, só inicia com o banco saudável). Segredos podem ser sobrescritos por variáveis de ambiente (`JWT_SECRET`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`). As migrations rodam automaticamente na inicialização da API (`migrationsRun`, exceto em `NODE_ENV=test`). `npm run migration:run` serve só para aplicar manualmente em desenvolvimento.
 
 ## Variáveis de ambiente
 
 | Variável | Descrição |
 |---|---|
-| `NODE_ENV` | `development`, `test` ou `production` (em produção o cookie é `secure` e `simulate-payment` retorna 403) |
+| `NODE_ENV` | `development`, `test` ou `production` (em produção o cookie é `secure` e `STRIPE_SECRET_KEY`/`STRIPE_WEBHOOK_SECRET`/`WEB_URL` passam a ser obrigatórias) |
 | `PORT` | Porta HTTP (3001) |
 | `DATABASE_URL` | Connection string do PostgreSQL |
 | `JWT_SECRET` | Segredo de assinatura do JWT |
-| `WEBHOOK_SECRET` | Segredo do HMAC do webhook de pagamento |
+| `STRIPE_SECRET_KEY` | Chave secreta da Stripe (`sk_test_...` em teste) |
+| `STRIPE_WEBHOOK_SECRET` | Signing secret do endpoint de webhook (`whsec_...`) |
+| `WEB_URL` | Base do front, usada para montar `success_url`/`cancel_url` do Checkout |
 | `CORS_ORIGIN` | Origem permitida (web em `http://localhost:3000`) |
 
 ## Scripts
@@ -51,37 +53,26 @@ Sobe `db` (postgres:16-alpine, volume `pgdata`, healthcheck) e `api` (porta 3001
 | `npm run test:e2e` | Testes e2e (exigem PostgreSQL via `DATABASE_URL`) |
 | `npm run migration:run` | Aplica migrations TypeORM |
 
-## Webhook de pagamento (HMAC)
+## Webhook de pagamento (Stripe)
 
-O gateway envia `POST /api/webhooks/payment` com `{"orderId": 1}` e o header `x-signature` = HMAC-SHA256 hex do **corpo bruto** com `WEBHOOK_SECRET`. É idempotente: repetir não altera um pedido já `paid`.
+A Stripe envia `POST /api/webhooks/stripe` com o evento `checkout.session.completed`, assinado no header `stripe-signature`. A assinatura é verificada com o SDK oficial (`stripe.webhooks.constructEvent`) sobre o **corpo bruto** da requisição. É idempotente: reenviar o mesmo evento, ou clicar em pagar duas vezes, não duplica cobrança nem altera um pedido já `paid`.
 
-PowerShell:
-
-```powershell
-$secret = "dev-webhook-secret-change-me"
-$body = '{"orderId":1}'
-$hmac = [System.Security.Cryptography.HMACSHA256]::new([Text.Encoding]::UTF8.GetBytes($secret))
-$sig = ($hmac.ComputeHash([Text.Encoding]::UTF8.GetBytes($body)) | ForEach-Object { $_.ToString("x2") }) -join ""
-Invoke-RestMethod -Method Post -Uri http://localhost:3001/api/webhooks/payment `
-  -ContentType "application/json" -Headers @{ "x-signature" = $sig } -Body $body
-```
-
-curl + openssl:
+Pra testar localmente, sem expor nenhuma URL pública:
 
 ```bash
-BODY='{"orderId":1}'
-SIG=$(printf '%s' "$BODY" | openssl dgst -sha256 -hmac "$WEBHOOK_SECRET" -hex | awk '{print $NF}')
-curl -X POST http://localhost:3001/api/webhooks/payment \
-  -H "Content-Type: application/json" -H "x-signature: $SIG" -d "$BODY"
+stripe login
+stripe listen --events checkout.session.completed --forward-to localhost:3001/api/webhooks/stripe
 ```
 
-Assinatura inválida retorna 401; pedido inexistente, 404.
+O comando acima imprime um `whsec_...` (diferente do signing secret do dashboard) — cole em `STRIPE_WEBHOOK_SECRET` e reinicie a API. Depois, crie um pedido pela UI e pague com o cartão de teste `4242 4242 4242 4242`, ou simule só a assinatura com `stripe trigger checkout.session.completed` (isso não marca nenhum pedido real como pago, porque a sessão de teste do `trigger` não existe na tabela `payments`).
+
+Assinatura inválida retorna 401.
 
 ## Decisões e limites
 
 - Dinheiro em centavos inteiros; status do pedido apenas `pending` -> `paid`.
 - Um pedido = um produto (sem carrinho). Evoluções em [`docs/MER.md`](docs/MER.md).
-- O gateway de pagamento é simulado (`simulate-payment` em dev e webhook assinado).
+- Gateway de pagamento real (Stripe): Checkout Session hospedado + webhook assinado. Tabela `payments` separada guarda cada sessão/tentativa para auditoria.
 - Sem refresh token nem revogação de JWT (expira em 7 dias; logout só limpa o cookie).
 - Rate limit global simples (throttler em memória, por instância).
-- Deploy em nuvem é apenas roadmap (ver `docs/ARQUITETURA.md`).
+- Deploy em produção na Vercel: https://loja-digital-api.vercel.app (ver `docs/ARQUITETURA.md`).

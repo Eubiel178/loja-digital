@@ -13,10 +13,11 @@ Money: integer cents (`priceCents`). Dates ISO-8601. Order status: `pending` | `
 | GET | /api/products | no | - | 200 `[{id,name,description,priceCents}]` | - |
 | GET | /api/products/:id | no | - | 200 product | 404 |
 | POST | /api/orders | cookie | `{productId:number}` | 201 `{id,productId,status:"pending"}` | 400, 401, 404 |
-| GET | /api/orders | cookie | - | 200 `[{id,productId,productName,priceCents,status,createdAt}]` newest first | 401 |
-| POST | /api/orders/:id/simulate-payment | cookie (own order) | - | 200 `{id,status:"paid"}` | 401, 403 in production, 404 |
-| POST | /api/webhooks/payment | HMAC | `{orderId:number}`, header `x-signature` = hex HMAC-SHA256(raw body, WEBHOOK_SECRET) | 200 `{ok:true}` idempotent | 400, 401 bad signature, 404 |
+| GET | /api/orders | cookie | - | 200 `[{id,productId,productName,priceCents,status,createdAt,payment?:{status,checkoutUrl}}]` newest first | 401 |
+| POST | /api/orders/:id/checkout | cookie (own order) | - | 200 `{checkoutUrl}` (idempotent: reuses an open Stripe Checkout Session) | 401, 404, 409 already paid |
+| GET | /api/orders/:id/payment | cookie (own order) | - | 200 `{status:"created"\|"paid"\|"expired",checkoutUrl}` (re-checks Stripe if not yet paid) | 401, 404 |
+| POST | /api/webhooks/stripe | Stripe signature | raw Stripe event body, header `stripe-signature` | 200 `{received:true}` idempotent (only acts on `checkout.session.completed`, acks other event types) | 401 bad signature |
 | GET | /api/health | no | - | 200 `{ok:true}` | - |
 
-Swagger UI: `/api/docs`. Env: PORT=3001, DATABASE_URL, JWT_SECRET, WEBHOOK_SECRET, CORS_ORIGIN=http://localhost:3000.
+Swagger UI: `/api/docs`. Env: PORT=3001, DATABASE_URL, JWT_SECRET, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, WEB_URL=http://localhost:3000, CORS_ORIGIN=http://localhost:3000.
 Web app (port 3000) proxies `/api/*` to API via Next rewrites (same-origin cookies); server components call `API_URL` directly and forward the cookie.
