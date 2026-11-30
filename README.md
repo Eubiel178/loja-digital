@@ -22,12 +22,12 @@ Um único repositório com dois pacotes independentes (deploys separados na Verc
 
 ## Tecnologias utilizadas
 
-| Camada | Stack |
-|---|---|
-| Back-end | NestJS 12, TypeScript, TypeORM + PostgreSQL 16, JWT (cookie httpOnly), bcryptjs, class-validator, helmet, throttler, Swagger, Jest + supertest |
-| Front-end | Next.js 16 (App Router, React 19), TypeScript, Tailwind CSS 4, Radix UI, Vitest + Testing Library |
-| Pagamento | SDK oficial `stripe` (Node), Stripe Checkout Session hospedado, webhook assinado |
-| Infra | Docker Compose (dev local), GitHub Actions (CI), deploy na Vercel |
+| Camada    | Stack                                                                                                                                          |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Back-end  | NestJS 12, TypeScript, TypeORM + PostgreSQL 16, JWT (cookie httpOnly), bcryptjs, class-validator, helmet, throttler, Swagger, Jest + supertest |
+| Front-end | Next.js 16 (App Router, React 19), TypeScript, Tailwind CSS 4, Radix UI, Vitest + Testing Library                                              |
+| Pagamento | SDK oficial `stripe` (Node), Stripe Checkout Session hospedado, webhook assinado                                                               |
+| Infra     | Docker Compose (dev local), GitHub Actions (CI), deploy na Vercel                                                                              |
 
 ## Instruções para execução local
 
@@ -68,14 +68,14 @@ Cada pacote tem seu próprio `.env.example`. Resumo das obrigatórias:
 
 **API** (`loja-digital-api/.env.example`):
 
-| Variável | Descrição |
-|---|---|
-| `DATABASE_URL` | Connection string do PostgreSQL |
-| `JWT_SECRET` | Segredo de assinatura do JWT |
-| `STRIPE_SECRET_KEY` | Chave secreta da Stripe (`sk_test_...`) — Developers > API keys |
+| Variável                | Descrição                                                                                                     |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`          | Connection string do PostgreSQL                                                                               |
+| `JWT_SECRET`            | Segredo de assinatura do JWT                                                                                  |
+| `STRIPE_SECRET_KEY`     | Chave secreta da Stripe (`sk_test_...`) — Developers > API keys                                               |
 | `STRIPE_WEBHOOK_SECRET` | Signing secret do endpoint de webhook (`whsec_...`) — Developers > Webhooks, ou impresso pelo `stripe listen` |
-| `WEB_URL` | Base do front, usada para montar `success_url`/`cancel_url` do Checkout |
-| `CORS_ORIGIN` | Origem permitida (o front, em dev `http://localhost:3000`) |
+| `WEB_URL`               | Base do front, usada para montar `success_url`/`cancel_url` do Checkout                                       |
+| `CORS_ORIGIN`           | Origem permitida (o front, em dev `http://localhost:3000`)                                                    |
 
 **Web** (`loja-digital-web/.env.example`): `API_URL`, apontando para a API.
 
@@ -93,18 +93,18 @@ Diante disso, a própria empresa (dona do gateway e do processo seletivo) foi co
 por e-mail sobre essa cobrança. A resposta, em 30/11/2026, autorizou explicitamente o uso
 de qualquer gateway de pagamento:
 
-> **[PREENCHER]** — cole aqui, entre aspas, a frase exata da resposta da empresa (o texto
-> deste README não deve parafrasear; o enunciado original exige a integração com um dos
-> dois gateways listados no §3, então essa autorização por escrito é o que legitima a
-> troca de gateway).
+> **"Não era esperado essa cobrança. Escolha qualquer gateway que te deixe confortável."**
 
-Com essa liberdade, **Stripe**, **Mercado Pago** e **Asaas** foram comparados (sandbox sem
-KYC, simulação de pagamento aprovado sem dinheiro real, webhook assinado testável,
-SDK Node oficial, suporte a BRL/Pix). A Stripe venceu pelo critério decisivo — é a única
-com assinatura de webhook confirmada na documentação **e** uma CLI oficial
-(`stripe listen`/`trigger`) que testa o webhook localmente sem expor URL pública,
-eliminando o maior risco de cronograma (o mesmo tipo de risco que já havia custado tempo
-com o Juntos Se Faz).
+Com essa liberdade, a escolha foi a **Stripe**: sandbox sem KYC/pagamento, chave de teste
+liberada na hora, SDK Node oficial, suporte a BRL e, acima de tudo, documentação clara e
+confirmada de como validar a assinatura do webhook (a notificação de "pagamento confirmado"),
+além de uma ferramenta de linha de comando oficial (`stripe listen`/`trigger`) que permite
+testar esse webhook na própria máquina **antes** de publicar o projeto na internet.
+
+Isso importava porque, com o Juntos Se Faz, o problema (a taxa de R$ 3,90) só apareceu
+depois de já ter criado a conta de verdade — não dava pra saber antes. Com a Stripe, dava
+pra confirmar que a parte mais arriscada da integração funcionava sem precisar se comprometer
+com o gateway primeiro, o que evitou correr o mesmo risco de novo com o prazo curto do desafio.
 
 ### Como a integração funciona
 
@@ -131,10 +131,8 @@ com o Juntos Se Faz).
 
 ## Utilização de inteligência artificial
 
-<!-- Preencha os 5 pontos abaixo, exigidos pelo §8 do desafio. -->
-
-- **Quais ferramentas de IA foram utilizadas:** _preencher_.
-- **Em quais etapas do desenvolvimento foram utilizadas:** _preencher_.
-- **Quais funcionalidades ou trechos de código foram desenvolvidos com auxílio de IA:** _preencher_.
-- **Qual foi a finalidade da utilização dessas ferramentas:** _preencher_.
-- **Como o código gerado foi revisado, validado e testado:** _preencher_.
+- **Quais ferramentas de IA foram utilizadas:** ChatGPT, OpenCode e Claude Code.
+- **Em quais etapas do desenvolvimento foram utilizadas:** do início ao fim do projeto. ChatGPT na etapa de pesquisa (por exemplo, para comparar gateways de pagamento e chegar à melhor opção, a Stripe); OpenCode para tirar dúvidas pontuais sobre trechos de código; Claude Code do planejamento à execução e validação, seguindo um ciclo orientado por uma spec (um plano técnico revisado antes de cada etapa da implementação).
+- **Quais funcionalidades ou trechos de código foram desenvolvidos com auxílio de IA:** o projeto inteiro — API, front-end, integração com a Stripe (Checkout Session, webhook assinado, proteção contra condição de corrida e cobrança dupla), documentação (README, contrato da API, modelo de dados, arquitetura) e os testes automatizados.
+- **Qual foi a finalidade da utilização dessas ferramentas:** acelerar a pesquisa de qual gateway usar, esclarecer dúvidas técnicas ao longo do desenvolvimento, e executar a implementação de forma planejada e verificável — plano revisado antes de codificar, implementação seguindo o plano, validação ao final de cada etapa.
+- **Como o código gerado foi revisado, validado e testado:** o plano de implementação foi revisado antes de começar o código; a implementação rodou com typecheck, testes unitários e testes e2e (contra um banco de dados real) nas duas aplicações, além de build e de um smoke test manual com um pagamento de teste real na Stripe; um segundo agente de IA, independente e sem acesso às conclusões do primeiro, revisou o código em busca de bugs antes de finalizar.
