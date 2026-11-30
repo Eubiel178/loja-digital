@@ -1,0 +1,280 @@
+"use client";
+
+import {
+  Alert,
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  Container,
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  EmptyState,
+  FormField,
+  Heading,
+  Input,
+  PriceTag,
+  Select,
+  Separator,
+  Skeleton,
+  Spinner,
+  Stack,
+  Text,
+  Textarea,
+  ThemeToggle,
+  ToastProvider,
+  useToast,
+} from "@/components";
+import type { ReactNode } from "react";
+
+const brandSteps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
+const neutralSteps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+const semantic = [
+  "surface",
+  "surface-muted",
+  "surface-inverse",
+  "text",
+  "text-muted",
+  "border",
+  "ring",
+  "primary",
+  "success",
+  "warning",
+  "danger",
+  "info",
+];
+const typeScale = ["xs", "sm", "base", "lg", "xl", "2xl", "3xl", "4xl"];
+const radii = { sm: "rounded-sm shadow-sm", md: "rounded-md shadow-md", lg: "rounded-lg shadow-lg" };
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="flex flex-col gap-4">
+      <Heading level={2}>{title}</Heading>
+      {children}
+    </section>
+  );
+}
+
+function Swatch({ name, style }: { name: string; style: string }) {
+  return (
+    <div className="flex flex-col gap-1 text-xs text-text-muted">
+      <div className="h-12 rounded-md border border-border" style={{ background: style }} />
+      {name}
+    </div>
+  );
+}
+
+function ToastDemo() {
+  const { toast } = useToast();
+  return (
+    <Button
+      variant="secondary"
+      onClick={() => toast({ title: "Pedido criado", description: "Voce sera redirecionado.", tone: "success" })}
+    >
+      Disparar toast
+    </Button>
+  );
+}
+
+export default function DesignSystemPage() {
+  return (
+    <ToastProvider>
+      <header className="bg-surface-inverse py-4 text-text-inverse">
+        <Container size="xl" className="flex items-center justify-between">
+          <span className="text-lg font-bold">
+            Loja <span className="text-brand-400">Digital</span> / Design System
+          </span>
+          <ThemeToggle />
+        </Container>
+      </header>
+      <Container size="xl" className="flex flex-col gap-12 py-10">
+        <Section title="Cores">
+          <div className="grid grid-cols-5 gap-3 sm:grid-cols-10">
+            {brandSteps.map((s) => (
+              <Swatch key={s} name={"brand-" + s} style={"var(--color-brand-" + s + ")"} />
+            ))}
+          </div>
+          <div className="grid grid-cols-4 gap-3 sm:grid-cols-11">
+            {neutralSteps.map((s) => (
+              <Swatch key={s} name={"neutral-" + s} style={"var(--color-neutral-" + s + ")"} />
+            ))}
+          </div>
+          <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
+            {semantic.map((s) => (
+              <Swatch key={s} name={s} style={"var(--color-" + s + ")"} />
+            ))}
+          </div>
+        </Section>
+
+        <Section title="Tipografia">
+          <Stack gap={2}>
+            {typeScale.map((s) => (
+              <p key={s} style={{ fontSize: "var(--text-" + s + ")" }}>
+                text-{s} - Jogos digitais com entrega imediata
+              </p>
+            ))}
+          </Stack>
+          <Heading level={1}>Heading 1</Heading>
+          <Heading level={2}>Heading 2</Heading>
+          <Heading level={3}>Heading 3</Heading>
+          <Heading level={4}>Heading 4</Heading>
+          <Text>Text body</Text>
+          <Text variant="muted">Text muted</Text>
+          <Text variant="small">Text small</Text>
+        </Section>
+
+        <Section title="Espacamento, raio e sombra">
+          <Stack direction="row" gap={3} className="items-end">
+            {[1, 2, 3, 4, 6, 8].map((n) => (
+              <div key={n} className="flex flex-col items-center gap-1 text-xs text-text-muted">
+                <div className="h-4 bg-primary" style={{ width: n * 4 * 4 }} />
+                {n * 4}px
+              </div>
+            ))}
+          </Stack>
+          <Stack direction="row" gap={4}>
+            {Object.entries(radii).map(([name, cls]) => (
+              <div key={name} className={"size-20 border border-border bg-surface-muted p-2 text-xs " + cls}>
+                {name}
+              </div>
+            ))}
+          </Stack>
+        </Section>
+
+        <Section title="Button">
+          <Stack direction="row" gap={3} className="flex-wrap items-center">
+            {(["primary", "secondary", "ghost", "danger", "link"] as const).map((v) => (
+              <Button key={v} variant={v}>
+                {v}
+              </Button>
+            ))}
+            <Button size="sm">sm</Button>
+            <Button size="lg">lg</Button>
+            <Button loading>Carregando</Button>
+            <Button disabled>Desabilitado</Button>
+            <Button asChild>
+              <a href="#top">Como link</a>
+            </Button>
+          </Stack>
+          <Button fullWidth>fullWidth</Button>
+        </Section>
+
+        <Section title="Formularios">
+          <Card>
+            <CardContent>
+              <Stack gap={4}>
+                <FormField id="ds-email" label="E-mail" hint="Usado para login">
+                  <Input type="email" placeholder="voce@exemplo.com" />
+                </FormField>
+                <FormField id="ds-pass" label="Senha" error="Minimo de 8 caracteres">
+                  <Input type="password" invalid />
+                </FormField>
+                <FormField id="ds-sel" label="Plataforma">
+                  <Select>
+                    <option>PC</option>
+                    <option>Console</option>
+                  </Select>
+                </FormField>
+                <FormField id="ds-msg" label="Mensagem">
+                  <Textarea />
+                </FormField>
+              </Stack>
+            </CardContent>
+          </Card>
+        </Section>
+
+        <Section title="Card, Badge e PriceTag">
+          <Card className="max-w-sm">
+            <CardHeader>
+              <Stack direction="row" gap={2}>
+                <Badge tone="brand">Novo</Badge>
+                <Badge tone="success">Pago</Badge>
+              </Stack>
+              <CardTitle>Jogo de exemplo</CardTitle>
+              <CardDescription>Descricao curta do produto.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <PriceTag cents={12990} className="text-2xl font-bold" />
+            </CardContent>
+            <CardFooter>
+              <Button fullWidth>Comprar</Button>
+            </CardFooter>
+          </Card>
+          <Stack direction="row" gap={2} className="flex-wrap">
+            {(["neutral", "brand", "success", "warning", "danger", "info"] as const).map((t) => (
+              <Badge key={t} tone={t}>
+                {t}
+              </Badge>
+            ))}
+          </Stack>
+        </Section>
+
+        <Section title="Alert">
+          <Alert tone="info" title="Informacao">
+            Mensagem informativa.
+          </Alert>
+          <Alert tone="success" title="Sucesso">
+            Pagamento confirmado.
+          </Alert>
+          <Alert tone="warning" title="Atencao">
+            Estoque baixo.
+          </Alert>
+          <Alert tone="danger" title="Erro">
+            Algo deu errado.
+          </Alert>
+        </Section>
+
+        <Section title="Feedback e estados">
+          <Stack direction="row" gap={4} className="items-center">
+            <Spinner size="sm" />
+            <Spinner />
+            <Spinner size="lg" />
+          </Stack>
+          <Stack gap={2}>
+            <Skeleton className="h-6 w-1/2" />
+            <Skeleton className="h-24 w-full" />
+          </Stack>
+          <Separator />
+          <EmptyState
+            title="Nenhum pedido"
+            description="Quando voce comprar, aparecera aqui."
+            action={<Button>Ver catalogo</Button>}
+          />
+        </Section>
+
+        <Section title="Dialog e Toast">
+          <Stack direction="row" gap={3}>
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button variant="secondary">Abrir dialog</Button>
+              </DialogTrigger>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>Confirmar compra</DialogTitle>
+                  <DialogDescription>Esta acao criara um pedido pendente.</DialogDescription>
+                </DialogHeader>
+                <DialogFooter>
+                  <DialogClose asChild>
+                    <Button variant="ghost">Cancelar</Button>
+                  </DialogClose>
+                  <Button>Confirmar</Button>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
+            <ToastDemo />
+          </Stack>
+        </Section>
+      </Container>
+    </ToastProvider>
+  );
+}

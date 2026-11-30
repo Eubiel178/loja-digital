@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+/* Tema: variaveis semanticas (modo claro = padrao). Escuro via [data-theme="dark"]
+   ou prefers-color-scheme quando o usuario nao escolheu (sem data-theme="light"). */
+:root {
+  color-scheme: light;
+  --surface: #ffffff;
+  --surface-muted: #f4f4f5;
+  --surface-inverse: #18181b;
+  --text: #18181b;
+  --text-muted: #52525b;
+  --text-inverse: #fafafa;
+  --border: #d4d4d8;
+  --ring: #c2410c;
+  --primary: #f97316;
+  --primary-hover: #ea580c;
+  --primary-fg: #18181b;
+  --link: #c2410c;
+  --success: #15803d;
+  --success-soft: #dcfce7;
+  --warning: #92400e;
+  --warning-soft: #fef3c7;
+  --danger: #b91c1c;
+  --danger-soft: #fee2e2;
+  --info: #1d4ed8;
+  --info-soft: #dbeafe;
+  --shadow-color: 24 24 27;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #121214;
+  --surface-muted: #1c1c1f;
+  --surface-inverse: #09090b;
+  --text: #fafafa;
+  --text-muted: #a1a1aa;
+  --text-inverse: #fafafa;
+  --border: #3f3f46;
+  --ring: #fb923c;
+  --primary: #fb923c;
+  --primary-hover: #fdba74;
+  --primary-fg: #18181b;
+  --link: #fdba74;
+  --success: #86efac;
+  --success-soft: #052e16;
+  --warning: #fcd34d;
+  --warning-soft: #451a03;
+  --danger: #fca5a5;
+  --danger-soft: #450a0a;
+  --info: #93c5fd;
+  --info-soft: #172554;
+  --shadow-color: 0 0 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --surface: #121214;
+    --surface-muted: #1c1c1f;
+    --surface-inverse: #09090b;
+    --text: #fafafa;
+    --text-muted: #a1a1aa;
+    --text-inverse: #fafafa;
+    --border: #3f3f46;
+    --ring: #fb923c;
+    --primary: #fb923c;
+    --primary-hover: #fdba74;
+    --primary-fg: #18181b;
+    --link: #fdba74;
+    --success: #86efac;
+    --success-soft: #052e16;
+    --warning: #fcd34d;
+    --warning-soft: #451a03;
+    --danger: #fca5a5;
+    --danger-soft: #450a0a;
+    --info: #93c5fd;
+    --info-soft: #172554;
+    --shadow-color: 0 0 0;
+  }
+}
+
+@theme {
+  /* Marca: laranja/ambar (fixa nos dois temas; o semantico escolhe o passo) */
+  --color-brand-50: #fff7ed;
+  --color-brand-100: #ffedd5;
+  --color-brand-200: #fed7aa;
+  --color-brand-300: #fdba74;
+  --color-brand-400: #fb923c;
+  --color-brand-500: #f97316;
+  --color-brand-600: #ea580c;
+  --color-brand-700: #c2410c;
+  --color-brand-800: #9a3412;
+  --color-brand-900: #7c2d12;
+
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #f4f4f5;
+  --color-neutral-200: #e4e4e7;
+  --color-neutral-300: #d4d4d8;
+  --color-neutral-400: #a1a1aa;
+  --color-neutral-500: #71717a;
+  --color-neutral-600: #52525b;
+  --color-neutral-700: #3f3f46;
+  --color-neutral-800: #27272a;
+  --color-neutral-900: #18181b;
+  --color-neutral-950: #09090b;
+
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-inverse: var(--surface-inverse);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-inverse: var(--text-inverse);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-fg: var(--primary-fg);
+  --color-link: var(--link);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  /* Tipografia */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.375rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.625rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl: 2.5rem;
+  --text-4xl--line-height: 2.75rem;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+
+  --shadow-sm: 0 1px 2px rgb(var(--shadow-color) / 0.08);
+  --shadow-md: 0 4px 12px rgb(var(--shadow-color) / 0.12);
+  --shadow-lg: 0 12px 32px rgb(var(--shadow-color) / 0.2);
+
+  --z-dropdown: 1000;
+  --z-sticky: 1100;
+  --z-overlay: 1200;
+  --z-modal: 1300;
+  --z-toast: 1400;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.3, 0, 0, 1.2);
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --duration-slow: 320ms;
+}
+
+@layer base {
+  body {
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-sans, ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .field-control {
+    @apply w-full rounded-md border border-border bg-surface px-3 py-2 text-base text-text shadow-sm transition-colors;
+    @apply placeholder:text-text-muted hover:border-neutral-500 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply aria-[invalid=true]:border-danger;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
