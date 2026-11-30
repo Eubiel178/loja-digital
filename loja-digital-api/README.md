@@ -10,7 +10,7 @@ NestJS 12, TypeScript, TypeORM + PostgreSQL 16, JWT (cookie httpOnly), bcryptjs,
 
 ## Rodando localmente
 
-Requisitos: Node 22 e um PostgreSQL 16 acessível.
+Requisitos: Node 24 (usa `require(esm)`, suportado a partir do Node 24 — ver CI em `.github/workflows/api-ci.yml`) e um PostgreSQL 16 acessível.
 
 ```bash
 cp .env.example .env      # PowerShell: Copy-Item .env.example .env
