@@ -163,6 +163,80 @@
   --duration-fast: 120ms;
   --duration-normal: 200ms;
   --duration-slow: 320ms;
+
+  --animate-fade-in: fade-in var(--duration-normal) var(--ease-standard);
+  --animate-fade-out: fade-out var(--duration-fast) var(--ease-standard) forwards;
+  --animate-scale-in: scale-in var(--duration-normal) var(--ease-standard);
+  --animate-scale-out: scale-out var(--duration-fast) var(--ease-standard) forwards;
+  --animate-slide-in-right: slide-in-right var(--duration-normal) var(--ease-standard);
+  --animate-slide-out-right: slide-out-right var(--duration-fast) var(--ease-standard) forwards;
+  --animate-slide-in-top: slide-in-top var(--duration-normal) var(--ease-standard);
+  --animate-slide-out-top: slide-out-top var(--duration-fast) var(--ease-standard) forwards;
+  --animate-enter: enter var(--duration-normal) var(--ease-standard) both;
+  --animate-reward: reward var(--duration-slow) var(--ease-emphasized) both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+@keyframes scale-out {
+  to {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes slide-out-right {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes slide-in-top {
+  from {
+    transform: translateY(-100%);
+  }
+}
+@keyframes slide-out-top {
+  to {
+    transform: translateY(-100%);
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes reward {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
 }
 
 @layer base {

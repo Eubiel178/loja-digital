@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { redirect } from 'next/navigation';
+import { CheckCircle2 } from 'lucide-react';
 import { Alert, Container, Heading } from '@/components';
 import { OrderList } from '@/features/orders';
 import { getCurrentUser, getOrderPaymentResult, getOrders } from '@/lib/api/server';
@@ -19,8 +20,11 @@ function paymentBanner(result: Awaited<ReturnType<typeof getOrderPaymentResult>>
   }
   if (result.data.status === 'paid') {
     return (
-      <Alert tone="success" title="Pagamento confirmado">
-        Seu pedido já está marcado como pago.
+      <Alert tone="success" title="Pagamento confirmado" className="motion-safe:animate-reward">
+        <span className="flex items-center gap-2">
+          <CheckCircle2 className="size-4" aria-hidden="true" />
+          Seu pedido já está marcado como pago.
+        </span>
       </Alert>
     );
   }
@@ -36,6 +40,8 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
   // Returning from Stripe Checkout: check this order's payment now, so the list below
   // already shows "paid" even if the webhook is delayed or fails to reach this deploy.
   const paymentCheck = paid ? await getOrderPaymentResult(paid) : null;
+
+  const highlightOrderId = paymentCheck?.ok && paymentCheck.data.status === 'paid' && paid ? Number(paid) : undefined;
 
   const orders = await getOrders();
   if (!orders) {
@@ -55,7 +61,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
         Meus pedidos
       </Heading>
       {paymentCheck && <div className="mb-6">{paymentBanner(paymentCheck)}</div>}
-      <OrderList orders={orders} />
+      <OrderList orders={orders} highlightOrderId={highlightOrderId} />
     </Container>
   );
 }

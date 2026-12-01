@@ -1,18 +1,18 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/card";
+import { Card } from "@/components/card";
 
 describe("Card", () => {
   it("renderiza todas as partes", () => {
     render(
-      <Card data-testid="card">
-        <CardHeader>
-          <CardTitle>Titulo</CardTitle>
-          <CardDescription>Desc</CardDescription>
-        </CardHeader>
-        <CardContent>Corpo</CardContent>
-        <CardFooter>Rodape</CardFooter>
-      </Card>,
+      <Card.Root data-testid="card">
+        <Card.Header>
+          <Card.Title>Titulo</Card.Title>
+          <Card.Description>Desc</Card.Description>
+        </Card.Header>
+        <Card.Content>Corpo</Card.Content>
+        <Card.Footer>Rodape</Card.Footer>
+      </Card.Root>,
     );
     expect(screen.getByRole("heading", { name: "Titulo" })).toBeInTheDocument();
     expect(screen.getByText("Desc")).toBeInTheDocument();

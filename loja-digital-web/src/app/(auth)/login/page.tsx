@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Card, CardContent, CardHeader, CardTitle, Text } from '@/components';
+import { Card, Heading, Text } from '@/components';
 import { LoginForm } from '@/features/auth';
 
 export const metadata: Metadata = { title: 'Entrar' };
@@ -8,11 +8,11 @@ export const metadata: Metadata = { title: 'Entrar' };
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   const { next } = await searchParams;
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Entrar</CardTitle>
-      </CardHeader>
-      <CardContent>
+    <Card.Root>
+      <Card.Header>
+        <Heading level={2}>Entrar</Heading>
+      </Card.Header>
+      <Card.Content>
         <LoginForm next={next} />
         <Text variant="small" className="mt-4">
           Não tem conta?{' '}
@@ -20,7 +20,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             Cadastre-se
           </Link>
         </Text>
-      </CardContent>
-    </Card>
+      </Card.Content>
+    </Card.Root>
   );
 }
