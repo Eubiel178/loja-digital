@@ -1,7 +1,7 @@
 # API contract (source of truth for API, web and docs)
 
 Base: `http://localhost:3001/api`. JSON. Auth = JWT in httpOnly cookie `access_token` (7d, sameSite=lax, secure when NODE_ENV=production), set by login/register.
-Errors: `{ "statusCode": number, "message": string | string[], "error": string }` (Nest default). Messages in pt-BR where custom.
+Errors: `{ "statusCode": number, "message": string | string[], "error": string }` (Nest default) for thrown `HttpException`s (404/409/401/validation). Messages in pt-BR where custom. Unmapped/unexpected errors go through a global `AllExceptionsFilter`: a Stripe SDK error returns its own 4xx `statusCode` or `502` (Stripe/network failure) with `{ "statusCode", "message": "Erro ao processar pagamento. Tente novamente." }` (no `error` field); any other unhandled error returns `500` with `{ "statusCode": 500, "message": "Erro interno inesperado" }`. Both can happen on `/orders/:id/checkout` and `/orders/:id/payment` if Stripe itself is unavailable.
 Money: integer cents (`priceCents`). Dates ISO-8601. Order status: `pending` | `paid`.
 
 | Method | Path | Auth | Body | Success | Errors |

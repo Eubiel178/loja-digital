@@ -114,6 +114,7 @@ sequenceDiagram
 | 5 | NestJS modular | Módulos coesos por domínio, DI e testes simples | Mais cerimônia que um app Express mínimo |
 | 6 | Checkout Stripe hospedado (sem Stripe.js/Elements no front) | Nenhum dado de cartão passa pelo nosso código; menos superfície de PCI | Menos controle sobre a UI de pagamento; depende de `success_url`/`cancel_url` para o retorno |
 | 7 | Tabela `payments` separada de `orders` | Histórico de tentativas (sessão expirada, reaproveitada, paga) sem sujar o status do pedido; preço congelado em `amount_cents` no momento do checkout | Uma consulta a mais (`findByUser` busca o pagamento mais recente por pedido) |
+| 8 | `ExceptionFilter` global (`AllExceptionsFilter`) | Erro inesperado do SDK da Stripe (rede, rate limit) não deve cair no 500 cru do Nest sem log nem mensagem decente pro cliente | `HttpException`s continuam no formato padrão do Nest; só o que não é mapeado explicitamente (erros da Stripe, qualquer outro) passa pelo filtro — ver `api-contract.md` |
 
 ## 5. Segurança
 

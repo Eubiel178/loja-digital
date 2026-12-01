@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { useRouter } from 'next/navigation';
-import { useState } from 'react';
-import type { FormEvent } from 'react';
-import { Alert, Button, FormField, Input, Stack, useToast } from '@/components';
-import { apiClient, errorMessages } from '@/lib';
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import type { FormEvent } from "react";
+import { Alert, Button, FormField, Input, LayoutGroup, useToast } from "@/components";
+import { apiClient, errorMessages } from "@/lib";
 
 export function RegisterForm() {
   const router = useRouter();
@@ -18,9 +18,12 @@ export function RegisterForm() {
     setLoading(true);
     setErrors([]);
     try {
-      await apiClient('/auth/register', { method: 'POST', body: { email: form.get('email'), password: form.get('password') } });
-      toast({ title: 'Conta criada!', tone: 'success' });
-      router.push('/');
+      await apiClient("/auth/register", {
+        method: "POST",
+        body: { email: form.get("email"), password: form.get("password") },
+      });
+      toast({ title: "Conta criada!", tone: "success" });
+      router.push("/");
       router.refresh();
     } catch (err) {
       setErrors(errorMessages(err));
@@ -30,7 +33,7 @@ export function RegisterForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate>
-      <Stack>
+      <LayoutGroup>
         {errors.length > 0 && (
           <Alert tone="danger" title="Não foi possível cadastrar">
             <ul className="list-disc pl-4">
@@ -40,16 +43,32 @@ export function RegisterForm() {
             </ul>
           </Alert>
         )}
+
         <FormField id="email" label="E-mail">
-          <Input id="email" name="email" type="email" autoComplete="email" required />
+          <Input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+          />
         </FormField>
+
         <FormField id="password" label="Senha" hint="Mínimo de 8 caracteres">
-          <Input id="password" name="password" type="password" autoComplete="new-password" minLength={8} required />
+          <Input
+            id="password"
+            name="password"
+            type="password"
+            autoComplete="new-password"
+            minLength={8}
+            required
+          />
         </FormField>
+
         <Button type="submit" loading={loading} fullWidth>
           Criar conta
         </Button>
-      </Stack>
+      </LayoutGroup>
     </form>
   );
 }

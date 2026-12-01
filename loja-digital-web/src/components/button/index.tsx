@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 import { Spinner } from "@/components/spinner";
 
 export const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-md font-semibold transition-colors duration-(--duration-fast) disabled:pointer-events-none disabled:opacity-60",
+  "inline-flex items-center justify-center gap-2 rounded-md font-semibold transition duration-(--duration-fast) active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60 disabled:active:scale-100",
   {
     variants: {
       variant: {
@@ -49,13 +49,13 @@ export function Button({
   return (
     <button
       type={type}
-      className={classes}
+      className={cn(classes, loading && "relative")}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       {...props}
     >
-      {loading && <Spinner size="sm" />}
-      {children}
+      <span className={cn("inline-flex items-center gap-2", loading && "invisible")}>{children}</span>
+      {loading && <Spinner size="sm" className="absolute inset-0 m-auto" />}
     </button>
   );
 }

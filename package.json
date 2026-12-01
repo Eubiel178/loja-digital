@@ -1,0 +1,20 @@
+{
+  "name": "loja-digital",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:all": "npm --prefix loja-digital-api install && npm --prefix loja-digital-web install",
+    "api:dev": "npm --prefix loja-digital-api run start:dev",
+    "api:build": "npm --prefix loja-digital-api run build",
+    "api:start": "npm --prefix loja-digital-api run start",
+    "api:test": "npm --prefix loja-digital-api run test",
+    "api:test:e2e": "npm --prefix loja-digital-api run test:e2e",
+    "api:typecheck": "npm --prefix loja-digital-api run typecheck",
+    "api:migration:run": "npm --prefix loja-digital-api run migration:run",
+    "web:dev": "npm --prefix loja-digital-web run dev",
+    "web:build": "npm --prefix loja-digital-web run build",
+    "web:start": "npm --prefix loja-digital-web run start",
+    "web:test": "npm --prefix loja-digital-web run test",
+    "web:typecheck": "npm --prefix loja-digital-web run typecheck"
+  }
+}

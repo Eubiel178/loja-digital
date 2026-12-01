@@ -16,7 +16,7 @@ vi.mock('@/components', () => ({
   Button: ({ children, loading: _l, fullWidth: _f, ...p }: any) => <button {...p}>{children}</button>,
   FormField: ({ children }: any) => <div>{children}</div>,
   Input: (p: any) => <input {...p} />,
-  Stack: ({ children }: any) => <div>{children}</div>,
+  LayoutGroup: ({ children }: any) => <div>{children}</div>,
   useToast: () => ({ toast: vi.fn() }),
 }));
 

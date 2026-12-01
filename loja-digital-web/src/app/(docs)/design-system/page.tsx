@@ -5,36 +5,26 @@ import {
   Badge,
   Button,
   Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
   Container,
   Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
   EmptyState,
   FormField,
   Heading,
   Input,
+  LayoutGroup,
+  NavLink,
   PriceTag,
   Select,
   Separator,
   Skeleton,
   Spinner,
-  Stack,
   Text,
   Textarea,
   ThemeToggle,
   ToastProvider,
   useToast,
 } from "@/components";
+import { ProductCover } from "@/features/catalog";
 import type { ReactNode } from "react";
 
 const brandSteps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
@@ -77,12 +67,20 @@ function Swatch({ name, style }: { name: string; style: string }) {
 function ToastDemo() {
   const { toast } = useToast();
   return (
-    <Button
-      variant="secondary"
-      onClick={() => toast({ title: "Pedido criado", description: "Voce sera redirecionado.", tone: "success" })}
-    >
-      Disparar toast
-    </Button>
+    <LayoutGroup direction="row" gap={3}>
+      <Button
+        variant="secondary"
+        onClick={() => toast({ title: "Pedido criado", description: "Voce sera redirecionado.", tone: "success" })}
+      >
+        Toast de sucesso (some em 5s)
+      </Button>
+      <Button
+        variant="secondary"
+        onClick={() => toast({ title: "Falha no pagamento", description: "Tente novamente.", tone: "danger" })}
+      >
+        Toast de erro (fecha manualmente)
+      </Button>
+    </LayoutGroup>
   );
 }
 
@@ -117,13 +115,13 @@ export default function DesignSystemPage() {
         </Section>
 
         <Section title="Tipografia">
-          <Stack gap={2}>
+          <LayoutGroup gap={2}>
             {typeScale.map((s) => (
               <p key={s} style={{ fontSize: "var(--text-" + s + ")" }}>
                 text-{s} - Jogos digitais com entrega imediata
               </p>
             ))}
-          </Stack>
+          </LayoutGroup>
           <Heading level={1}>Heading 1</Heading>
           <Heading level={2}>Heading 2</Heading>
           <Heading level={3}>Heading 3</Heading>
@@ -134,25 +132,25 @@ export default function DesignSystemPage() {
         </Section>
 
         <Section title="Espacamento, raio e sombra">
-          <Stack direction="row" gap={3} className="items-end">
+          <LayoutGroup direction="row" gap={3} className="items-end">
             {[1, 2, 3, 4, 6, 8].map((n) => (
               <div key={n} className="flex flex-col items-center gap-1 text-xs text-text-muted">
                 <div className="h-4 bg-primary" style={{ width: n * 4 * 4 }} />
                 {n * 4}px
               </div>
             ))}
-          </Stack>
-          <Stack direction="row" gap={4}>
+          </LayoutGroup>
+          <LayoutGroup direction="row" gap={4}>
             {Object.entries(radii).map(([name, cls]) => (
               <div key={name} className={"size-20 border border-border bg-surface-muted p-2 text-xs " + cls}>
                 {name}
               </div>
             ))}
-          </Stack>
+          </LayoutGroup>
         </Section>
 
         <Section title="Button">
-          <Stack direction="row" gap={3} className="flex-wrap items-center">
+          <LayoutGroup direction="row" gap={3} className="flex-wrap items-center">
             {(["primary", "secondary", "ghost", "danger", "link"] as const).map((v) => (
               <Button key={v} variant={v}>
                 {v}
@@ -165,14 +163,21 @@ export default function DesignSystemPage() {
             <Button asChild>
               <a href="#top">Como link</a>
             </Button>
-          </Stack>
+          </LayoutGroup>
           <Button fullWidth>fullWidth</Button>
         </Section>
 
+        <Section title="Navegacao">
+          <LayoutGroup direction="row" gap={4} className="items-center">
+            <NavLink href="#top">Produtos</NavLink>
+            <NavLink href="#top">Meus pedidos</NavLink>
+          </LayoutGroup>
+        </Section>
+
         <Section title="Formularios">
-          <Card>
-            <CardContent>
-              <Stack gap={4}>
+          <Card.Root>
+            <Card.Content>
+              <LayoutGroup gap={4}>
                 <FormField id="ds-email" label="E-mail" hint="Usado para login">
                   <Input type="email" placeholder="voce@exemplo.com" />
                 </FormField>
@@ -188,35 +193,36 @@ export default function DesignSystemPage() {
                 <FormField id="ds-msg" label="Mensagem">
                   <Textarea />
                 </FormField>
-              </Stack>
-            </CardContent>
-          </Card>
+              </LayoutGroup>
+            </Card.Content>
+          </Card.Root>
         </Section>
 
         <Section title="Card, Badge e PriceTag">
-          <Card className="max-w-sm">
-            <CardHeader>
-              <Stack direction="row" gap={2}>
+          <Card.Root interactive className="max-w-sm">
+            <ProductCover productId={2} className="rounded-b-none" />
+            <Card.Header>
+              <LayoutGroup direction="row" gap={2}>
                 <Badge tone="brand">Novo</Badge>
                 <Badge tone="success">Pago</Badge>
-              </Stack>
-              <CardTitle>Jogo de exemplo</CardTitle>
-              <CardDescription>Descricao curta do produto.</CardDescription>
-            </CardHeader>
-            <CardContent>
+              </LayoutGroup>
+              <Card.Title>Jogo de exemplo</Card.Title>
+              <Card.Description>Descricao curta do produto.</Card.Description>
+            </Card.Header>
+            <Card.Content>
               <PriceTag cents={12990} className="text-2xl font-bold" />
-            </CardContent>
-            <CardFooter>
+            </Card.Content>
+            <Card.Footer>
               <Button fullWidth>Comprar</Button>
-            </CardFooter>
-          </Card>
-          <Stack direction="row" gap={2} className="flex-wrap">
+            </Card.Footer>
+          </Card.Root>
+          <LayoutGroup direction="row" gap={2} className="flex-wrap">
             {(["neutral", "brand", "success", "warning", "danger", "info"] as const).map((t) => (
               <Badge key={t} tone={t}>
                 {t}
               </Badge>
             ))}
-          </Stack>
+          </LayoutGroup>
         </Section>
 
         <Section title="Alert">
@@ -235,15 +241,15 @@ export default function DesignSystemPage() {
         </Section>
 
         <Section title="Feedback e estados">
-          <Stack direction="row" gap={4} className="items-center">
+          <LayoutGroup direction="row" gap={4} className="items-center">
             <Spinner size="sm" />
             <Spinner />
             <Spinner size="lg" />
-          </Stack>
-          <Stack gap={2}>
+          </LayoutGroup>
+          <LayoutGroup gap={2}>
             <Skeleton className="h-6 w-1/2" />
             <Skeleton className="h-24 w-full" />
-          </Stack>
+          </LayoutGroup>
           <Separator />
           <EmptyState
             title="Nenhum pedido"
@@ -253,26 +259,37 @@ export default function DesignSystemPage() {
         </Section>
 
         <Section title="Dialog e Toast">
-          <Stack direction="row" gap={3}>
-            <Dialog>
-              <DialogTrigger asChild>
+          <LayoutGroup direction="row" gap={3}>
+            <Dialog.Root>
+              <Dialog.Trigger asChild>
                 <Button variant="secondary">Abrir dialog</Button>
-              </DialogTrigger>
-              <DialogContent>
-                <DialogHeader>
-                  <DialogTitle>Confirmar compra</DialogTitle>
-                  <DialogDescription>Esta acao criara um pedido pendente.</DialogDescription>
-                </DialogHeader>
-                <DialogFooter>
-                  <DialogClose asChild>
+              </Dialog.Trigger>
+              <Dialog.Content>
+                <Dialog.Header>
+                  <Dialog.Title>Confirmar compra</Dialog.Title>
+                  <Dialog.Description>Esta acao criara um pedido pendente.</Dialog.Description>
+                </Dialog.Header>
+                <Dialog.Footer>
+                  <Dialog.Close asChild>
                     <Button variant="ghost">Cancelar</Button>
-                  </DialogClose>
+                  </Dialog.Close>
                   <Button>Confirmar</Button>
-                </DialogFooter>
-              </DialogContent>
-            </Dialog>
-            <ToastDemo />
-          </Stack>
+                </Dialog.Footer>
+              </Dialog.Content>
+            </Dialog.Root>
+            <Dialog.Root>
+              <Dialog.Trigger asChild>
+                <Button variant="secondary">Abrir drawer</Button>
+              </Dialog.Trigger>
+              <Dialog.Content side="right">
+                <Dialog.Header>
+                  <Dialog.Title>Menu</Dialog.Title>
+                  <Dialog.Description>Variante lateral do Dialog, usada no menu mobile.</Dialog.Description>
+                </Dialog.Header>
+              </Dialog.Content>
+            </Dialog.Root>
+          </LayoutGroup>
+          <ToastDemo />
         </Section>
       </Container>
     </ToastProvider>
